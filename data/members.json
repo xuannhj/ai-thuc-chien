@@ -1,0 +1,150 @@
+﻿{
+  "team": {
+    "teamName": "Nexus Agile Pod",
+    "slogan": "Đội ngũ kỹ thuật tinh gọn, chuyển giao sản phẩm số tốc độ và chuẩn mực",
+    "description": "Nhóm gồm 4 chuyên môn hạt nhân (PM, BA, FE, BE) phối hợp chặt chẽ theo quy trình Agile/SDLC, sẵn sàng đồng hành từ giai đoạn làm rõ yêu cầu, kiến trúc hệ thống đến hiện thực hóa giao diện tương tác cao.",
+    "contactEmail": "xuannhi.nguyenpham@gmail.com",
+    "cta": {
+      "primaryText": "Khám phá đội ngũ",
+      "primaryTarget": "#team-members",
+      "secondaryText": "Liên hệ hợp tác",
+      "secondaryTarget": "mailto:xuannhi.nguyenpham@gmail.com"
+    }
+  },
+  "members": [
+    {
+      "id": "pm-01",
+      "fullName": "Nguyễn Phạm Xuân Nhi",
+      "role": "PM",
+      "roleTitle": "Product / Project Manager",
+      "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+      "shortBio": "Định hướng tầm nhìn sản phẩm, quản trị phạm vi MVP và tối ưu hóa nhịp độ phân phối sprint giữa các vai trò kỹ thuật.",
+      "skills": [
+        "Product Strategy",
+        "Agile / Scrum",
+        "Scope & MVP Management",
+        "PRD / SRS Definition",
+        "Risk Management"
+      ],
+      "experience": "Hơn 3 năm kinh nghiệm điều phối dự án phần mềm và phát triển sản phẩm, chuyên sâu về phương pháp luận Agile, tinh gọn quy trình SDLC và ứng dụng AI hỗ trợ tăng tốc đội ngũ.",
+      "featuredProjects": [
+        {
+          "name": "Team Profile Showcase",
+          "role": "Product Lead",
+          "description": "Lập kế hoạch MVP, xây dựng tài liệu SRS theo chuẩn open-sdlc-skills và điều phối tiến độ phân phối sprint."
+        },
+        {
+          "name": "Study Quiz Hub",
+          "role": "Project Manager",
+          "description": "Quản lý lộ trình sản phẩm ứng dụng ôn tập cá nhân hóa, tối ưu hóa trải nghiệm học tập và tương tác người dùng."
+        }
+      ],
+      "contactLinks": {
+        "email": "xuannhi.nguyenpham@gmail.com",
+        "linkedin": "https://linkedin.com/in/xuannhj",
+        "github": "https://github.com/xuannhj"
+      }
+    },
+    {
+      "id": "ba-01",
+      "fullName": "Trần Minh Anh",
+      "role": "BA",
+      "roleTitle": "Lead Business Analyst",
+      "avatarUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+      "shortBio": "Cầu nối chuyển dịch nhu cầu kinh doanh của Stakeholder thành đặc tả kỹ thuật chi tiết, tiêu chí nghiệm thu rõ ràng và luồng người dùng tối ưu.",
+      "skills": [
+        "Business Requirements",
+        "User Stories & AC",
+        "BPMN / Flowchart",
+        "API Contract Review",
+        "UAT Planning"
+      ],
+      "experience": "Chuyên sâu về phân tích nghiệp vụ, mô hình hóa quy trình phần mềm, chuẩn hóa acceptance criteria và kiểm soát tính khả thi kỹ thuật trước khi bước vào sprint.",
+      "featuredProjects": [
+        {
+          "name": "E-Commerce Workflow Standardization",
+          "role": "Senior BA",
+          "description": "Thiết kế toàn bộ quy trình thanh toán, xử lý đơn hàng và hoàn tiền với 100% tiêu chí chấp nhận kiểm thử được."
+        },
+        {
+          "name": "Team Portal SRS & Wireframing",
+          "role": "Lead BA",
+          "description": "Mô hình hóa dữ liệu hồ sơ thành viên và chuẩn hóa bộ Acceptance Criteria cho các tính năng lọc vai trò."
+        }
+      ],
+      "contactLinks": {
+        "email": "xuannhi.nguyenpham@gmail.com",
+        "linkedin": "https://linkedin.com/in/minhanh-tran-ba",
+        "github": "https://github.com/xuannhj"
+      }
+    },
+    {
+      "id": "fe-01",
+      "fullName": "Lê Hoàng Phúc",
+      "role": "FE",
+      "roleTitle": "Frontend Engineer",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+      "shortBio": "Chuyên gia phát triển giao diện hiện đại, responsive, hiệu năng cao và đảm bảo tính khả dụng (Accessibility) trên mọi thiết bị.",
+      "skills": [
+        "React / Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "State Management",
+        "Responsive UI/UX",
+        "Web Performance"
+      ],
+      "experience": "Thành thạo xây dựng SPA và SSR với Next.js/React, tối ưu hóa điểm Core Web Vitals (LCP < 2.5s) và xử lý mượt mà các trạng thái loading skeleton/error boundary.",
+      "featuredProjects": [
+        {
+          "name": "Responsive Team Portfolio UI",
+          "role": "Frontend Lead",
+          "description": "Xây dựng giao diện giới thiệu team responsive trên Desktop/Mobile, bộ lọc vai trò tức thì và modal chi tiết thành viên."
+        },
+        {
+          "name": "Interactive Quiz App",
+          "role": "Frontend Engineer",
+          "description": "Thiết kế component tương tác mượt mà, hỗ trợ bàn phím và phản hồi trạng thái câu hỏi thời gian thực."
+        }
+      ],
+      "contactLinks": {
+        "email": "xuannhi.nguyenpham@gmail.com",
+        "linkedin": "https://linkedin.com/in/hoangphuc-fe",
+        "github": "https://github.com/xuannhj"
+      }
+    },
+    {
+      "id": "be-01",
+      "fullName": "Phạm Đăng Khoa",
+      "role": "BE",
+      "roleTitle": "Backend Engineer",
+      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+      "shortBio": "Thiết kế kiến trúc API chuẩn RESTful, quản trị cơ sở dữ liệu tin cậy và đảm bảo hiệu năng xử lý dữ liệu ổn định, bảo mật.",
+      "skills": [
+        "Node.js / Express",
+        "TypeScript",
+        "RESTful API",
+        "PostgreSQL / SQLite",
+        "Data Modeling",
+        "Docker & CI/CD"
+      ],
+      "experience": "Xây dựng các backend service chuẩn typed contract, tối ưu hóa truy vấn dữ liệu với thời gian phản hồi p95 < 200ms và tự động hóa kiểm thử tích hợp.",
+      "featuredProjects": [
+        {
+          "name": "Team Profile REST API",
+          "role": "Backend Lead",
+          "description": "Thiết kế schema dữ liệu thành viên, cài đặt các endpoint danh sách, lọc theo vai trò và chi tiết thành viên kèm validation."
+        },
+        {
+          "name": "Authentication & Session Service",
+          "role": "Backend Developer",
+          "description": "Phát triển hệ thống xác thực an toàn, quản lý token và kiểm soát truy cập phân quyền theo vai trò."
+        }
+      ],
+      "contactLinks": {
+        "email": "xuannhi.nguyenpham@gmail.com",
+        "linkedin": "https://linkedin.com/in/dangkhoa-be",
+        "github": "https://github.com/xuannhj"
+      }
+    }
+  ]
+}
