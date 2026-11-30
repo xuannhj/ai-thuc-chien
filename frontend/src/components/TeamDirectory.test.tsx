@@ -124,4 +124,48 @@ describe("TeamDirectory (US-03)", () => {
 
     expect(screen.getByText("NN")).toBeInTheDocument();
   });
+
+  it("filters members by role via GET /api/members?role=... and restores all on All", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ data: MOCK_MEMBERS }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ data: [MOCK_MEMBERS[2]] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ data: MOCK_MEMBERS }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    render(<TeamDirectory />);
+
+    expect(await screen.findByText("Nguyễn Phạm Xuân Nhi")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "FE" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("Lê Hoàng Phúc")).toBeInTheDocument();
+      expect(screen.queryByText("Nguyễn Phạm Xuân Nhi")).not.toBeInTheDocument();
+    });
+    expect(fetchSpy).toHaveBeenNthCalledWith(2, "/api/members?role=FE", expect.anything());
+
+    await user.click(screen.getByRole("button", { name: "All" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("Nguyễn Phạm Xuân Nhi")).toBeInTheDocument();
+      expect(screen.getByText("Phạm Đăng Khoa")).toBeInTheDocument();
+    });
+    expect(fetchSpy).toHaveBeenNthCalledWith(3, "/api/members", expect.anything());
+  });
 });

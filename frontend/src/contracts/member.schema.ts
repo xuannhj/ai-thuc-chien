@@ -60,3 +60,4 @@ export const MembersListResponseSchema = z.object({
 export const MemberDetailResponseSchema = z.object({
   data: MemberDetailSchema,
 });
+

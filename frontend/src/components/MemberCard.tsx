@@ -57,3 +57,4 @@ export function MemberCard({ member, onSelectMember }: MemberCardProps) {
     </article>
   );
 }
+
