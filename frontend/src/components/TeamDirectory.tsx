@@ -5,14 +5,16 @@ import type { MemberSummary } from "@/contracts/member.schema";
 import { fetchMembers } from "@/lib/api-client";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { MemberCard } from "@/components/MemberCard";
+import { MemberDetailModal } from "@/components/MemberDetailModal";
 import { MemberSkeletonGrid } from "@/components/MemberSkeleton";
 import { RoleFilter, type RoleFilterValue } from "@/components/RoleFilter";
 
 /**
- * Fetches team members from Backend API and handles role filtering, loading, error/retry, and responsive grid states.
+ * Fetches team members from Backend API and handles role filtering, loading, error/retry, and detail modal states.
  */
 export function TeamDirectory() {
   const [selectedRole, setSelectedRole] = useState<RoleFilterValue>("ALL");
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
   const [members, setMembers] = useState<MemberSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -76,10 +78,21 @@ export function TeamDirectory() {
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {members.map((member) => (
-            <MemberCard key={member.id} member={member} />
+            <MemberCard
+              key={member.id}
+              member={member}
+              onSelectMember={setSelectedMemberId}
+            />
           ))}
         </div>
       )}
+
+      {selectedMemberId ? (
+        <MemberDetailModal
+          memberId={selectedMemberId}
+          onClose={() => setSelectedMemberId(null)}
+        />
+      ) : null}
     </div>
   );
 }

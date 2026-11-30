@@ -13,7 +13,10 @@ interface MemberCardProps {
  */
 export function MemberCard({ member, onSelectMember }: MemberCardProps) {
   return (
-    <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
+    <article
+      onClick={() => onSelectMember?.(member.id)}
+      className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+    >
       <div>
         <div className="flex items-start gap-4">
           <MemberAvatar
@@ -48,7 +51,10 @@ export function MemberCard({ member, onSelectMember }: MemberCardProps) {
 
       <button
         type="button"
-        onClick={() => onSelectMember?.(member.id)}
+        onClick={(event) => {
+          event.stopPropagation();
+          onSelectMember?.(member.id);
+        }}
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors group-hover:border-indigo-200 group-hover:bg-indigo-50 group-hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
       >
         <span>Xem chi tiết</span>

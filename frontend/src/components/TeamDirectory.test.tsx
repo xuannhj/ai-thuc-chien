@@ -168,4 +168,39 @@ describe("TeamDirectory (US-03)", () => {
     });
     expect(fetchSpy).toHaveBeenNthCalledWith(3, "/api/members", expect.anything());
   });
+
+  it("opens MemberDetailModal when clicking Xem chi tiết on a card", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ data: MOCK_MEMBERS }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            data: {
+              ...MOCK_MEMBERS[0],
+              experience: "Kinh nghiệm quản trị dự án thực chiến.",
+              featuredProjects: [
+                { name: "Study Quiz Hub", role: "PM", description: "Ứng dụng học tập." },
+              ],
+              contactLinks: { email: "xuannhi.nguyenpham@gmail.com" },
+            },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+
+    render(<TeamDirectory />);
+
+    const detailButtons = await screen.findAllByRole("button", { name: /Xem chi tiết/i });
+    await user.click(detailButtons[0]!);
+
+    expect(await screen.findByText("Kinh nghiệm quản trị dự án thực chiến.")).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenLastCalledWith("/api/members/pm-01", expect.anything());
+  });
 });
