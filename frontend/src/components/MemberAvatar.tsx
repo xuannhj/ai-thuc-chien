@@ -51,7 +51,6 @@ export function MemberAvatar({
     <img
       src={avatarUrl}
       alt={`Ảnh đại diện của ${fullName}`}
-      loading="lazy"
       onError={() => setHasError(true)}
       className={`shrink-0 rounded-2xl border border-slate-200 object-cover shadow-xs ${sizeClassName}`}
     />

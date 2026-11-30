@@ -26,10 +26,10 @@ export function MemberCard({ member, onSelectMember }: MemberCardProps) {
           />
           <div className="min-w-0 flex-1">
             <RoleBadge role={member.role} />
-            <h3 className="mt-2 truncate text-lg font-bold text-slate-900">
+            <h3 className="mt-2 text-base font-bold leading-snug text-slate-900">
               {member.fullName}
             </h3>
-            <p className="text-sm font-medium text-slate-500">{member.roleTitle}</p>
+            <p className="mt-0.5 text-xs font-medium text-slate-500">{member.roleTitle}</p>
           </div>
         </div>
 

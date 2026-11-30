@@ -19,16 +19,16 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Điều hướng chính" className="flex items-center gap-3 sm:gap-6">
+        <nav aria-label="Điều hướng chính" className="flex shrink-0 items-center gap-3 sm:gap-6">
           <a
             href="#team-members"
-            className="text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600"
+            className="whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600"
           >
             Đội ngũ
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
           >
             <span>Liên hệ</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
