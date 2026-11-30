@@ -1,40 +1,51 @@
 # ai-thuc-chien — Website giới thiệu Team (Nexus Agile Pod)
 
-Dự án Website giới thiệu Team gồm 4 vai trò hạt nhân (**PM**, **BA**, **FE**, **BE**), được xây dựng theo quy trình **open-sdlc-skills** (`/product-define` → `/architect-design` → `/pm-sprint-delivery` → `/engineer-implement` → `/qa-e2e-test`).
+Dự án Website giới thiệu Team gồm 4 vai trò hạt nhân (**PM**, **BA**, **FE**, **BE**), được tách thành 2 ứng dụng độc lập **`backend/`** và **`frontend/`**, xây dựng theo quy trình **open-sdlc-skills** (`/product-define` → `/architect-design` → `/pm-sprint-delivery` → `/engineer-implement` → `/qa-e2e-test`).
 
 - **GitHub Project Board:** https://github.com/users/xuannhj/projects/2
 - **SRS / Epic Umbrella:** [#9](https://github.com/xuannhj/ai-thuc-chien/issues/9)
 - **Tài liệu SRS:** [docs/product/team-website-srs.md](docs/product/team-website-srs.md)
 - **Tài liệu Kiến trúc:** [docs/architecture/team-website-architecture.md](docs/architecture/team-website-architecture.md)
 
-## Tech Stack
+## Cấu trúc dự án
 
-- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`)
-- **Styling:** Tailwind CSS v4 + Lucide Icons
-- **Contracts & Validation:** Zod (Single Source of Truth cho Frontend & Backend API)
-- **Testing:** Vitest + React Testing Library
-- **Container & CI:** Docker (multi-stage), Docker Compose, GitHub Actions
+```text
+ai-thuc-chien/
+├── backend/                 # Express + TypeScript + Zod REST API (Port 4000)
+├── frontend/                # Next.js 15 + React 19 + Tailwind CSS (Port 3000)
+├── docs/                    # Tài liệu SRS & Architecture
+├── docker-compose.yml       # Chạy đồng thời Backend & Frontend
+└── .github/workflows/ci.yml # CI kiểm tra độc lập cho backend & frontend
+```
 
-## Chạy cục bộ
+## Chạy cục bộ (2 Terminal)
 
+**1. Backend API (`http://localhost:4000`):**
 ```bash
+cd backend
 npm ci
 npm run dev
 ```
 
-Mở http://localhost:3000 trên trình duyệt.
+**2. Frontend Web (`http://localhost:3000`):**
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+## Chạy bằng Docker Compose
+
+```bash
+docker compose up --build
+```
 
 ## Kiểm thử & Quality Gates
 
 ```bash
-npm run typecheck
-npm run lint
-npm test
-npm run build
-```
+# Backend
+cd backend && npm run typecheck && npm run lint && npm test && npm run build
 
-## Chạy bằng Docker
-
-```bash
-docker compose up --build
+# Frontend
+cd frontend && npm run typecheck && npm run lint && npm test && npm run build
 ```
