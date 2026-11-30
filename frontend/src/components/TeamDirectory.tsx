@@ -6,52 +6,67 @@ import { fetchMembers } from "@/lib/api-client";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { MemberCard } from "@/components/MemberCard";
 import { MemberSkeletonGrid } from "@/components/MemberSkeleton";
+import { RoleFilter, type RoleFilterValue } from "@/components/RoleFilter";
 
 /**
- * Fetches team members from Backend API and handles loading, error/retry, and responsive grid states.
+ * Fetches team members from Backend API and handles role filtering, loading, error/retry, and responsive grid states.
  */
 export function TeamDirectory() {
+  const [selectedRole, setSelectedRole] = useState<RoleFilterValue>("ALL");
   const [members, setMembers] = useState<MemberSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const loadMembers = useCallback(async (signal?: AbortSignal) => {
-    setIsLoading(true);
-    setErrorMessage(null);
-    try {
-      const data = await fetchMembers(undefined, signal);
-      setMembers(data);
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
-        return;
+  const loadMembers = useCallback(
+    async (roleFilter: RoleFilterValue, signal?: AbortSignal) => {
+      setIsLoading(true);
+      setErrorMessage(null);
+      try {
+        const queryRole = roleFilter === "ALL" ? undefined : roleFilter;
+        const data = await fetchMembers(queryRole, signal);
+        setMembers(data);
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : "Không thể kết nối tới Backend API. Vui lòng thử lại sau.",
+        );
+      } finally {
+        if (!signal?.aborted) {
+          setIsLoading(false);
+        }
       }
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "Không thể kết nối tới Backend API. Vui lòng thử lại sau.",
-      );
-    } finally {
-      if (!signal?.aborted) {
-        setIsLoading(false);
-      }
-    }
-  }, []);
+    },
+    [],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
-    void loadMembers(controller.signal);
+    void loadMembers(selectedRole, controller.signal);
     return () => controller.abort();
-  }, [loadMembers]);
+  }, [loadMembers, selectedRole]);
 
   return (
-    <div className="mt-8">
+    <div className="mt-8 space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <RoleFilter selectedRole={selectedRole} onChange={setSelectedRole} />
+        {!isLoading && !errorMessage && (
+          <p className="text-sm text-slate-500">
+            Hiển thị <span className="font-semibold text-slate-800">{members.length}</span> thành viên
+          </p>
+        )}
+      </div>
+
       {isLoading ? (
         <MemberSkeletonGrid />
       ) : errorMessage ? (
         <ErrorBanner
           message={errorMessage}
           onRetry={() => {
-            void loadMembers();
+            void loadMembers(selectedRole);
           }}
         />
       ) : members.length === 0 ? (
