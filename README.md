@@ -1,5 +1,7 @@
 # ai-thuc-chien — Website giới thiệu Team (Nexus Agile Pod)
 
+> **Dự án Buổi 1** — Chương trình **AI thực chiến – FA26** (*AI-Augmented Software Engineering: From Requirements to Working Software*), học kỳ Fall 2026.
+
 Dự án Website giới thiệu Team gồm 4 vai trò hạt nhân (**PM**, **BA**, **FE**, **BE**), được tách thành 2 ứng dụng độc lập **`backend/`** và **`frontend/`**, xây dựng theo quy trình **open-sdlc-skills** (`/product-define` → `/architect-design` → `/pm-sprint-delivery` → `/engineer-implement` → `/qa-e2e-test`).
 
 - **GitHub Project Board:** https://github.com/users/xuannhj/projects/2
